@@ -1,0 +1,623 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أتعلم الأرقام</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f0f6ff;
+    color: #263653;
+}
+
+header {
+    background: linear-gradient(135deg,#2879df,#8056d9);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 0 0 30px 30px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 5px;
+}
+
+header p {
+    font-size: 19px;
+}
+
+nav {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin: 5px;
+    background: #3979dc;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+button:focus {
+    outline: 3px solid #ffbf45;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 24px;
+    box-shadow: 0 5px 20px #d4deed;
+    text-align: center;
+}
+
+h2 {
+    color: #3979dc;
+    font-size: 27px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.description {
+    font-size: 21px;
+}
+
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(65px,1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.number-grid button {
+    background: #e8efff;
+    color: #315eb5;
+    font-size: 25px;
+    padding: 17px 5px;
+    margin: 0;
+}
+
+.number-grid button.active {
+    background: #7659d9;
+    color: white;
+}
+
+.big-number {
+    font-size: 110px;
+    font-weight: bold;
+    color: #7659d9;
+    margin: 10px;
+}
+
+.number-name {
+    font-size: 32px;
+    color: #e69530;
+    font-weight: bold;
+}
+
+.objects {
+    font-size: 55px;
+    margin: 20px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.green {
+    background: #19a889;
+}
+
+.orange {
+    background: #ed9c37;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.controls button {
+    margin: 0;
+}
+
+.quiz-question {
+    font-size: 85px;
+    font-weight: bold;
+    color: #7659d9;
+    margin: 20px;
+}
+
+.quiz-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.quiz-options button {
+    min-width: 90px;
+    background: #19a889;
+}
+
+#feedback {
+    font-size: 24px;
+    font-weight: bold;
+    min-height: 40px;
+}
+
+video {
+    width: 100%;
+    max-height: 420px;
+    border-radius: 15px;
+    background: #222;
+    margin-top: 15px;
+}
+
+input[type=file] {
+    margin: 15px;
+    padding: 10px;
+    font-size: 16px;
+    max-width: 100%;
+}
+
+footer {
+    text-align: center;
+    background: #263653;
+    color: white;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .big-number {
+        font-size: 85px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌟 أتعلم الأرقام 🌟</h1>
+    <p>هيا نتعلم الأرقام بطريقة سهلة وممتعة!</p>
+</header>
+
+<nav>
+    <button onclick="goTo('learn')">📚 تعلم الأرقام</button>
+    <button onclick="goTo('videoSection')">🎬 فيديو الشرح</button>
+    <button onclick="goTo('quiz')">⭐ اختبر نفسك</button>
+</nav>
+
+<div class="container">
+
+<!-- قسم تعلم الأرقام -->
+
+<section class="card" id="learn">
+
+    <h2>📚 هيا نتعرف على الأرقام</h2>
+
+    <p class="description">
+        اضغط على الرقم لتسمع اسمه وتتعرف عليه.
+    </p>
+
+    <div class="number-grid" id="numberGrid"></div>
+
+    <hr>
+
+    <div class="big-number" id="bigNumber">١</div>
+
+    <div class="number-name" id="numberName">واحد</div>
+
+    <div class="objects" id="objects">🍎</div>
+
+    <p class="description" id="description">
+        هذا هو الرقم واحد. لدينا تفاحة واحدة.
+    </p>
+
+    <div class="controls">
+        <button onclick="speakNumber()">🔊 اسمع الرقم</button>
+        <button class="green" onclick="repeatLesson()">🔁 أعد الشرح</button>
+    </div>
+
+    <div class="controls">
+        <button class="orange" onclick="previousNumber()">⬅ السابق</button>
+        <button class="orange" onclick="nextNumber()">التالي ➡</button>
+    </div>
+
+</section>
+
+<!-- قسم الفيديو -->
+
+<section class="card" id="videoSection">
+
+    <h2>🎬 فيديو شرح الأرقام</h2>
+
+    <p class="description">
+        اختر فيديو تعليمي من جهازك لمشاهدة الشرح.
+    </p>
+
+    <input type="file" id="videoFile" accept="video/*">
+
+    <video id="lessonVideo" controls playsinline>
+        متصفحك لا يدعم تشغيل الفيديو.
+    </video>
+
+</section>
+
+<!-- قسم الاختبار -->
+
+<section class="card" id="quiz">
+
+    <h2>⭐ اختبر نفسك</h2>
+
+    <p class="description">
+        استمع للسؤال واختر الإجابة الصحيحة.
+    </p>
+
+    <button onclick="speakQuestion()">🔊 اسمع السؤال</button>
+
+    <div class="quiz-question" id="quizQuestion">٣</div>
+
+    <div class="quiz-options" id="quizOptions"></div>
+
+    <p id="feedback" aria-live="polite"></p>
+
+    <p class="description" id="score">
+        النتيجة: 0
+    </p>
+
+    <button class="orange" onclick="newQuestion()">
+        سؤال جديد 🔄
+    </button>
+
+</section>
+
+</div>
+
+<footer>
+    ❤️ التعلم حق لكل طفل - معاً نتعلم ونبدع
+</footer>
+
+<script>
+
+// بيانات الأرقام
+
+var numbers = [
+["٠","صفر","لا يوجد شيء","⚪"],
+["١","واحد","تفاحة واحدة","🍎"],
+["٢","اثنان","تفاحتان","🍎🍎"],
+["٣","ثلاثة","ثلاث تفاحات","🍎🍎🍎"],
+["٤","أربعة","أربع تفاحات","🍎🍎🍎🍎"],
+["٥","خمسة","خمس تفاحات","🍎🍎🍎🍎🍎"],
+["٦","ستة","ست تفاحات","🍎🍎🍎🍎🍎🍎"],
+["٧","سبعة","سبع تفاحات","🍎🍎🍎🍎🍎🍎🍎"],
+["٨","ثمانية","ثماني تفاحات","🍎🍎🍎🍎🍎🍎🍎🍎"],
+["٩","تسعة","تسع تفاحات","🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١٠","عشرة","عشر تفاحات","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١١","أحد عشر","أحد عشر تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١٢","اثنا عشر","اثنتا عشرة تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١٣","ثلاثة عشر","ثلاث عشرة تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١٤","أربعة عشر","أربع عشرة تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١٥","خمسة عشر","خمس عشرة تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١٦","ستة عشر","ست عشرة تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١٧","سبعة عشر","سبع عشرة تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١٨","ثمانية عشر","ثماني عشرة تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["١٩","تسعة عشر","تسع عشرة تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"],
+["٢٠","عشرون","عشرون تفاحة","🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎"]
+];
+
+var current = 1;
+var correctAnswer = 0;
+var score = 0;
+var locked = false;
+var questionTimer = null;
+var voices = [];
+
+// تحميل الأصوات العربية
+
+function loadVoices() {
+    if (!window.speechSynthesis) return;
+
+    voices = window.speechSynthesis.getVoices();
+}
+
+if (window.speechSynthesis) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+// تشغيل الصوت العربي
+
+function speak(text, callback) {
+
+    if (!window.speechSynthesis) {
+        alert("متصفحك لا يدعم القراءة الصوتية.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    var message = new SpeechSynthesisUtterance(text);
+
+    message.lang = "ar-SA";
+    message.rate = 0.75;
+    message.pitch = 1.1;
+
+    var arabicVoice = null;
+
+    for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang.toLowerCase().indexOf("ar") === 0) {
+            arabicVoice = voices[i];
+            break;
+        }
+    }
+
+    if (arabicVoice) {
+        message.voice = arabicVoice;
+    }
+
+    if (callback) {
+        message.onend = callback;
+    }
+
+    window.speechSynthesis.speak(message);
+}
+
+// إنشاء شبكة الأرقام
+
+function createGrid() {
+
+    var grid = document.getElementById("numberGrid");
+
+    grid.innerHTML = "";
+
+    for (var i = 0; i < numbers.length; i++) {
+
+        (function(index) {
+
+            var button = document.createElement("button");
+
+            button.innerHTML = numbers[index][0];
+
+            button.setAttribute("aria-label", numbers[index][1]);
+
+            button.onclick = function() {
+                showNumber(index);
+                speak(numbers[index][1]);
+            };
+
+            grid.appendChild(button);
+
+        })(i);
+    }
+}
+
+// عرض الرقم
+
+function showNumber(index) {
+
+    current = Math.max(0,Math.min(20,index));
+
+    document.getElementById("bigNumber").innerHTML =
+        numbers[current][0];
+
+    document.getElementById("numberName").innerHTML =
+        numbers[current][1];
+
+    document.getElementById("objects").innerHTML =
+        numbers[current][3];
+
+    document.getElementById("description").innerHTML =
+        "هذا هو الرقم " + numbers[current][1] +
+        ". " + numbers[current][2] + ".";
+
+    var buttons = document.querySelectorAll(".number-grid button");
+
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].className = (i === current) ? "active" : "";
+    }
+}
+
+function speakNumber() {
+    speak(numbers[current][1]);
+}
+
+function repeatLesson() {
+    speak("هذا هو الرقم " + numbers[current][1] +
+          ". " + numbers[current][2]);
+}
+
+function nextNumber() {
+    showNumber((current + 1) % 21);
+    speakNumber();
+}
+
+function previousNumber() {
+    showNumber((current + 20) % 21);
+    speakNumber();
+}
+
+function goTo(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+// تشغيل الفيديو
+
+document.getElementById("videoFile").onchange = function() {
+
+    var file = this.files[0];
+
+    if (file) {
+
+        var video = document.getElementById("lessonVideo");
+
+        video.src = URL.createObjectURL(file);
+
+        video.load();
+    }
+};
+
+// إنشاء سؤال جديد
+
+function newQuestion() {
+
+    clearTimeout(questionTimer);
+
+    locked = false;
+
+    correctAnswer = Math.floor(Math.random() * 21);
+
+    document.getElementById("quizQuestion").innerHTML =
+        numbers[correctAnswer][0];
+
+    document.getElementById("feedback").innerHTML = "";
+
+    var options = [correctAnswer];
+
+    while (options.length < 3) {
+
+        var random = Math.floor(Math.random() * 21);
+
+        if (options.indexOf(random) === -1) {
+            options.push(random);
+        }
+    }
+
+    options.sort(function() {
+        return Math.random() - 0.5;
+    });
+
+    var container = document.getElementById("quizOptions");
+
+    container.innerHTML = "";
+
+    for (var i = 0; i < options.length; i++) {
+
+        (function(index) {
+
+            var button = document.createElement("button");
+
+            button.innerHTML = numbers[index][0];
+
+            button.onclick = function() {
+                checkAnswer(index,button);
+            };
+
+            container.appendChild(button);
+
+        })(options[i]);
+    }
+}
+
+// قراءة السؤال
+
+function speakQuestion() {
+
+    speak("ما اسم هذا الرقم؟ " + numbers[correctAnswer][1]);
+}
+
+// فحص الإجابة
+
+function checkAnswer(answer,button) {
+
+    if (locked) return;
+
+    var feedback = document.getElementById("feedback");
+
+    if (answer === correctAnswer) {
+
+        locked = true;
+
+        score++;
+
+        feedback.innerHTML = "👏 أحسنت! إجابة صحيحة ❤️";
+
+        feedback.style.color = "#15966e";
+
+        document.getElementById("score").innerHTML =
+            "النتيجة: " + score;
+
+        var allButtons = document.querySelectorAll(".quiz-options button");
+
+        for (var i = 0; i < allButtons.length; i++) {
+            allButtons[i].disabled = true;
+        }
+
+        button.style.background = "#15966e";
+
+        // الانتقال تلقائياً بعد صوت التشجيع
+
+        speak("أحسنت ", function() {
+
+            questionTimer = setTimeout(function() {
+                newQuestion();
+            }, 700);
+
+        });
+
+        // احتياط إذا لم يعمل حدث انتهاء الصوت
+
+        questionTimer = setTimeout(function() {
+            if (locked) newQuestion();
+        }, 5000);
+
+    } else {
+
+        feedback.innerHTML = "حاول مرة أخرى، أنت تستطيع ❤️";
+
+        feedback.style.color = "#d97735";
+
+        speak("إجابة غير صحيحة، حاول مرة أخرى");
+
+    }
+}
+
+// بدء البرنامج
+
+createGrid();
+
+showNumber(1);
+
+newQuestion();
+
+</script>
+
+</body>
+</html>
